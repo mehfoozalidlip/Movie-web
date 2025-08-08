@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Popular Movies - TMDB</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background-color: #111;
+      color: #fff;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .movies-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .movie-card {
+      background-color: #222;
+      padding: 10px;
+      border-radius: 10px;
+      width: 200px;
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .movie-card:hover {
+      transform: scale(1.05);
+    }
+
+    .movie-card img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .title {
+      font-size: 16px;
+      margin: 10px 0;
+    }
+
+    .rating {
+      color: gold;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎬 Popular Movies</h1>
+  <div class="movies-container" id="movies"></div>
+
+  <script>
+    const API_KEY = "3e89b549047176aaed6329caf0ed36ce";
+    const API_URL = `https://api.themoviedb.org/3/movie/popular?api_key=${API_KEY}&language=en-US&page=1`;
+
+    fetch(API_URL)
+      .then(res => res.json())
+      .then(data => {
+        const moviesDiv = document.getElementById("movies");
+
+        data.results.forEach(movie => {
+          const poster = movie.poster_path 
+            ? `https://image.tmdb.org/t/p/w500${movie.poster_path}` 
+            : 'https://via.placeholder.com/200x300?text=No+Image';
+
+          const card = `
+            <div class="movie-card">
+              <img src="${poster}" alt="${movie.title}" />
+              <div class="title">${movie.title}</div>
+              <div class="rating">⭐ ${movie.vote_average}</div>
+            </div>
+          `;
+          moviesDiv.innerHTML += card;
+        });
+      })
+      .catch(error => {
+        document.getElementById("movies").innerHTML = "<p>Error loading movies.</p>";
+        console.error("API Error:", error);
+      });
+  </script>
+
+</body>
+  </html>
